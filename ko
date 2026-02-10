@@ -1,0 +1,61 @@
+<div id="app-container" style="background: #121212; color: white; font-family: sans-serif; padding: 20px; text-align: center; border-radius: 15px;">
+    <h1>🏛️ Paola's Library</h1>
+    <p>XP: <span id="xp-display">0</span></p>
+    <hr>
+
+    <div id="main-menu">
+        <button class="menu-btn" onclick="showPage('library')">🏛️ VISIT THE LIBRARY</button>
+        <button class="menu-btn" onclick="showPage('scan')">🚀 SCAN A BOOK</button>
+    </div>
+
+    <div id="library-page" style="display:none;">
+        <h3>Your Collection</h3>
+        <div id="theme-display" style="padding: 20px; border: 2px solid #03dac6; border-radius: 10px;">🏠 Standard Room</div>
+        <br>
+        <button onclick="changeTheme('🕯️ Gothic Cathedral')">Gothic</button>
+        <button onclick="changeTheme('🏰 Medieval Fortress')">Medieval</button>
+        <button onclick="changeTheme('✨ Enchanted Library')">Fairy Tale</button>
+        <br><br>
+        <button onclick="showPage('main-menu')">🔙 BACK</button>
+    </div>
+
+    <div id="scan-page" style="display:none;">
+        <h3>Scan a New Book</h3>
+        <button class="menu-btn" onclick="addXP()">📘 Add Book (+10 XP)</button>
+        <button onclick="showPage('main-menu')">🔙 CANCEL</button>
+    </div>
+</div>
+
+<style>
+    .menu-btn {
+        background: #03dac6;
+        color: black;
+        border: none;
+        padding: 15px;
+        margin: 10px;
+        width: 80%;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button { cursor: pointer; margin: 5px; padding: 10px; }
+</style>
+
+<script>
+    let xp = 0;
+    function showPage(pageId) {
+        document.getElementById('main-menu').style.display = 'none';
+        document.getElementById('library-page').style.display = 'none';
+        document.getElementById('scan-page').style.display = 'none';
+        document.getElementById(pageId).style.display = 'block';
+    }
+    function addXP() {
+        xp += 10;
+        document.getElementById('xp-display').innerText = xp;
+        alert("Book Added!");
+        showPage('main-menu');
+    }
+    function changeTheme(theme) {
+        document.getElementById('theme-display').innerText = theme;
+    }
+</script>
